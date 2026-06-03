@@ -1,0 +1,24 @@
+# Конфігурація симуляції надійності розподіленої мережі
+# Тема: Програмна система імітаційного моделювання та оцінки надійності
+#        розподілених обчислювальних мереж у середовищі Docker
+
+simulation:
+  horizon_hours: 168       # горизонт моделювання — 168 години (7 доб)
+  topology: sequential    # sequential (послідовна) або parallel (паралельна)
+  seed: 42                # для відтворюваності результатів
+
+nodes:
+  - name: web_service
+    image: nginx:alpine
+    failure_rate: 0.05    # λ = 0.05 відмов/год → теор. MTTF = 20 год
+    recovery_rate: 2.0    # μ = 2.0 відновлень/год → теор. MTTR = 0.5 год
+
+  - name: db_service
+    image: postgres:15-alpine
+    failure_rate: 0.02    # λ = 0.02 → теор. MTTF = 50 год
+    recovery_rate: 1.0    # μ = 1.0  → теор. MTTR = 1 год
+
+  - name: cache_service
+    image: redis:7-alpine
+    failure_rate: 0.03    # λ = 0.03 → теор. MTTF = 33 год
+    recovery_rate: 3.0    # μ = 3.0  → теор. MTTR = 0.33 год
