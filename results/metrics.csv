@@ -1,5 +1,0 @@
-node,failures,mtbf_hours,mttr_hours,availability_empirical,availability_theoretical,total_downtime_hours
-web_service,8,18.1873,0.2626,0.987496,0.97561,2.1006
-db_service,3,55.1829,0.3949,0.992948,0.980392,1.1848
-cache_service,5,31.0255,0.4304,0.987192,0.990099,2.1518
-SYSTEM (sequential),,,,0.967974,,
